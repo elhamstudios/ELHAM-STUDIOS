@@ -1,0 +1,6 @@
+name = "elham-chloe-ai"
+main = "chloe-worker.js"
+compatibility_date = "2026-12-31"
+
+[vars]
+GROQ_MODEL = "openai/gpt-oss-120b"
