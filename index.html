@@ -650,6 +650,30 @@
         .navbar { padding: 0 20px; }
         .fc-top-wrapper { padding-top: 140px; padding-bottom: 60px; }
       }
+
+      /* Chloe — business discovery experience */
+      .chloe-shell { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.85fr); gap:28px; align-items:start; }
+      .chloe-panel { background:rgba(255,255,255,.035); border:1px solid rgba(183,255,0,.22); border-radius:18px; padding:clamp(20px,3vw,30px); }
+      .chloe-kicker { color:var(--accent); font:700 .78rem var(--font-display); letter-spacing:2px; text-transform:uppercase; }
+      .chloe-panel h3 { margin:10px 0 12px; }
+      .chloe-panel h3::before { background:var(--accent); box-shadow:0 0 10px var(--accent-glow); }
+      .chloe-field { display:block; margin:18px 0; }
+      .chloe-field label,.chloe-field legend { display:block; color:var(--text-main); font-weight:700; margin-bottom:8px; }
+      .chloe-field input,.chloe-field select,.chloe-field textarea { width:100%; padding:13px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background:#090d12; color:#fff; font:inherit; }
+      .chloe-field input:focus,.chloe-field select:focus,.chloe-field textarea:focus { outline:2px solid var(--accent); outline-offset:2px; }
+      .chloe-checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; border:0; margin:18px 0; }
+      .chloe-check { display:flex; align-items:flex-start; gap:9px; padding:12px; border:1px solid rgba(255,255,255,.12); border-radius:10px; color:var(--text-main); font-size:.94rem; }
+      .chloe-check input { accent-color:var(--accent); margin-top:5px; }
+      .chloe-action { width:100%; border:1px solid var(--accent); border-radius:10px; padding:14px 18px; background:var(--accent); color:#050505; font:700 1rem var(--font-display); cursor:pointer; }
+      .chloe-action:hover { box-shadow:0 0 22px var(--accent-glow); transform:translateY(-1px); }
+      .chloe-result { display:none; margin-top:18px; padding:18px; border:1px solid rgba(183,255,0,.35); border-radius:12px; background:rgba(183,255,0,.055); }
+      .chloe-result h4 { margin:0 0 8px; font-size:1.1rem; }
+      .chloe-result p { font-size:.98rem; }
+      .chloe-result ul { margin:10px 0 15px 20px; color:var(--text-main); }
+      .chloe-result li { margin:5px 0; }
+      .chloe-note { font-size:.85rem; margin:14px 0 0; }
+      @media(max-width:760px) { .chloe-shell { grid-template-columns:1fr; } .chloe-checks { grid-template-columns:1fr; } }
+
     </style>
   </head>
   <body>
@@ -701,6 +725,53 @@
     <!-- Content Matrix Body -->
     <div class="main-body-content-container">
       <div class="scanline-system"></div>
+
+      <section class="section-card" id="chloe">
+        <span class="chloe-kicker">Meet Chloe · ELHAM Business Systems Consultant</span>
+        <h2 style="margin-top:12px">Find the business problem software could solve.</h2>
+        <p>Tell Chloe where your business gets stuck. She’ll help you identify the kind of software opportunity worth discussing with ELHAM — without handing out a technical blueprint.</p>
+        <div class="chloe-shell">
+          <div class="chloe-panel">
+            <h3>Let’s understand your business.</h3>
+            <p>Start with a few details. You’ll receive a high-level direction, not a one-size-fits-all promise.</p>
+            <form id="chloeForm">
+              <div class="chloe-field">
+                <label for="chloeBusinessType">What type of business do you run?</label>
+                <select id="chloeBusinessType" required>
+                  <option value="">Choose your industry</option>
+                  <option>Restaurant or food business</option><option>Printing or production</option><option>Construction or services</option><option>Retail or e-commerce</option><option>Education or training</option><option>Healthcare or wellness</option><option>Logistics or transport</option><option>Other</option>
+                </select>
+              </div>
+              <fieldset class="chloe-checks">
+                <legend style="grid-column:1/-1">Which challenges are affecting your business?</legend>
+                <label class="chloe-check"><input type="checkbox" value="Manual admin and repetitive tasks"> Manual admin and repetitive tasks</label>
+                <label class="chloe-check"><input type="checkbox" value="Orders, bookings or requests are hard to track"> Orders, bookings or requests are hard to track</label>
+                <label class="chloe-check"><input type="checkbox" value="Staff coordination and accountability"> Staff coordination and accountability</label>
+                <label class="chloe-check"><input type="checkbox" value="Stock, resources or project tracking"> Stock, resources or project tracking</label>
+                <label class="chloe-check"><input type="checkbox" value="Customer communication and updates"> Customer communication and updates</label>
+                <label class="chloe-check"><input type="checkbox" value="Reports and business performance visibility"> Reports and business performance visibility</label>
+                <label class="chloe-check"><input type="checkbox" value="Disconnected tools and duplicated information"> Disconnected tools and duplicated information</label>
+                <label class="chloe-check"><input type="checkbox" value="Other operational problems"> Other operational problems</label>
+              </fieldset>
+              <div class="chloe-field">
+                <label for="chloeDetails">What happens in your business today?</label>
+                <textarea id="chloeDetails" rows="4" placeholder="Briefly describe the process or problem. Avoid sharing passwords or confidential customer information."></textarea>
+              </div>
+              <button class="chloe-action" type="submit">Explore my business challenges</button>
+            </form>
+            <div class="chloe-result" id="chloeResult" aria-live="polite"></div>
+          </div>
+          <aside class="chloe-panel">
+            <span class="chloe-kicker">How Chloe helps</span>
+            <h3>Clarity first. Engineering second.</h3>
+            <p><strong>01 — Understand</strong><br>Identify the processes creating friction.</p>
+            <p><strong>02 — Recognise</strong><br>Highlight the software opportunity at a high level.</p>
+            <p><strong>03 — Connect</strong><br>Send the business challenge to ELHAM for a proper discovery conversation.</p>
+            <p class="chloe-note">Chloe’s initial website experience is a guided discovery tool. ELHAM reviews each enquiry and confirms what is technically suitable before proposing a solution.</p>
+          </aside>
+        </div>
+      </section>
+
       
       <div class="section-card" id="about">
         <h2>ABOUT ELHAM STUDIOS</h2>
@@ -1083,6 +1154,40 @@
           container.scrollIntoView({ behavior: 'smooth' });
         }
       }
+
+
+      // Chloe's guided discovery: high-level problem categories only.
+      document.addEventListener("DOMContentLoaded", function () {
+        var form = document.getElementById("chloeForm");
+        if (!form) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var type = document.getElementById("chloeBusinessType").value;
+          var detail = document.getElementById("chloeDetails").value.trim();
+          var selected = Array.from(form.querySelectorAll('input[type="checkbox"]:checked')).map(function (item) { return item.value; });
+          if (!type || selected.length === 0) {
+            document.getElementById("chloeResult").style.display = "block";
+            document.getElementById("chloeResult").innerHTML = "<h4>One more thing</h4><p>Please choose your business type and at least one challenge so Chloe can give you a useful starting point.</p>";
+            return;
+          }
+          var opportunities = [];
+          if (selected.some(function (x) { return /Manual admin|Disconnected tools/.test(x); })) opportunities.push("Workflow automation and connected business tools");
+          if (selected.some(function (x) { return /Orders|bookings|requests/.test(x); })) opportunities.push("A centralised order, booking or request management system");
+          if (selected.some(function (x) { return /Staff coordination/.test(x); })) opportunities.push("Staff workflows, role-based dashboards and task visibility");
+          if (selected.some(function (x) { return /Stock|resources|project/.test(x); })) opportunities.push("Inventory, resource or project tracking");
+          if (selected.some(function (x) { return /Customer communication/.test(x); })) opportunities.push("A customer portal and communication workflow");
+          if (selected.some(function (x) { return /Reports|performance/.test(x); })) opportunities.push("Management reporting and operational insights");
+          if (selected.some(function (x) { return /Other operational/.test(x); })) opportunities.push("A tailored system assessment based on the process you describe");
+          var summary = "Business type: " + type + "\nChallenges: " + selected.join("; ") + "\nCurrent process: " + (detail || "Not provided") + "\nPotential software directions: " + opportunities.join("; ");
+          var result = document.getElementById("chloeResult");
+          result.innerHTML = "<h4>Your starting point</h4><p>Based on what you selected, these are the areas worth exploring with ELHAM:</p><ul>" + opportunities.map(function (x) { return "<li>" + x.replace(/[&<>"]/g, function (ch) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'})[ch]; }) + "</li>"; }).join("") + "</ul><p>These are possibilities, not a final system specification. ELHAM can assess the right approach with you.</p><button type=\"button\" class=\"chloe-action\" id=\"chloeSendBtn\">Send my business challenge to ELHAM</button>";
+          result.style.display = "block";
+          document.getElementById("chloeSendBtn").addEventListener("click", function () {
+            var url = "https://wa.me/27745733762?text=" + encodeURIComponent("Hello ELHAM STUDIOS, I used Chloe to explore a business systems opportunity.\n\n" + summary + "\n\nI'd like to discuss this with your team.");
+            window.open(url, "_blank", "noopener");
+          });
+        });
+      });
 
       function toggleFaq(button) {
         var item = button.parentElement;
