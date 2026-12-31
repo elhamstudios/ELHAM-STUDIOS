@@ -1148,25 +1148,6 @@
 
       document.addEventListener("DOMContentLoaded", setupProjectFilters);
 
-      document.addEventListener("DOMContentLoaded", function () {
-        var menu = document.getElementById("navLinksMenu");
-        var toggleButton = document.getElementById("navToggleButton");
-        if (!menu || !toggleButton) return;
-        function setMobileNav(open) {
-          menu.classList.toggle("mobile-open", open);
-          toggleButton.setAttribute("aria-expanded", String(open));
-          toggleButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-          var icon = toggleButton.querySelector("i");
-          if (icon) { icon.classList.toggle("fa-bars", !open); icon.classList.toggle("fa-xmark", open); }
-        }
-        toggleButton.addEventListener("click", function () { setMobileNav(!menu.classList.contains("mobile-open")); });
-        menu.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", function () { setMobileNav(false); }); });
-        document.addEventListener("click", function (event) {
-          if (window.innerWidth <= 768 && menu.classList.contains("mobile-open") && !menu.contains(event.target) && !toggleButton.contains(event.target)) setMobileNav(false);
-        });
-        window.addEventListener("resize", function () { if (window.innerWidth > 768) setMobileNav(false); });
-      });
-
       function toggleProjectForm() {
         var container = document.getElementById("projectFormContainer");
         var btn = document.getElementById("formToggleBtn");
@@ -1181,7 +1162,6 @@
       }
 
 
-      document.addEventListener("DOMContentLoaded",function(){var w=document.getElementById("chloe"),b=document.getElementById("chloeLauncher"),x=document.getElementById("chloeClose"),p=document.getElementById("chloeWindow");function toggle(open){w.classList.toggle("is-open",open);b.setAttribute("aria-expanded",String(open));p.setAttribute("aria-hidden",String(!open));}b.addEventListener("click",function(){toggle(!w.classList.contains("is-open"));});x.addEventListener("click",function(){toggle(false);});});
       // Chloe's guided discovery: high-level problem categories only.
       document.addEventListener("DOMContentLoaded", function () {
         var form = document.getElementById("chloeForm");
@@ -1242,5 +1222,20 @@
         item.classList.toggle("active");
       }
     </script>
-  </body>
+      <script>
+    (function(){
+      function closeMenu(){var m=document.getElementById("navLinksMenu"),b=document.getElementById("navToggleButton");if(!m||!b)return;m.classList.remove("mobile-open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open navigation menu");var i=b.querySelector("i");if(i){i.classList.add("fa-bars");i.classList.remove("fa-xmark");}}
+      document.addEventListener("click",function(e){
+        var t=e.target,nb=t.closest?t.closest("#navToggleButton"):null,ml=t.closest?t.closest("#navLinksMenu a"):null,cb=t.closest?t.closest("#chloeLauncher"):null,cx=t.closest?t.closest("#chloeClose"):null;
+        var m=document.getElementById("navLinksMenu"),w=document.getElementById("chloe"),p=document.getElementById("chloeWindow");
+        if(nb&&m){var o=!m.classList.contains("mobile-open");m.classList.toggle("mobile-open",o);nb.setAttribute("aria-expanded",String(o));nb.setAttribute("aria-label",o?"Close navigation menu":"Open navigation menu");var i=nb.querySelector("i");if(i){i.classList.toggle("fa-bars",!o);i.classList.toggle("fa-xmark",o);}}
+        else if(ml){closeMenu();}
+        else if(cb&&w&&p){var show=!w.classList.contains("is-open");w.classList.toggle("is-open",show);cb.setAttribute("aria-expanded",String(show));p.setAttribute("aria-hidden",String(!show));}
+        else if(cx&&w&&p){w.classList.remove("is-open");var b=document.getElementById("chloeLauncher");if(b)b.setAttribute("aria-expanded","false");p.setAttribute("aria-hidden","true");}
+        else if(window.innerWidth<=768&&m&&m.classList.contains("mobile-open")&&!(t.closest&&(t.closest("#navLinksMenu")||t.closest("#navToggleButton")))){closeMenu();}
+      });
+      window.addEventListener("resize",function(){if(window.innerWidth>768)closeMenu();});
+    })();
+    </script>
+</body>
 </html>
