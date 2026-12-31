@@ -807,7 +807,7 @@
                 <li><span>✓</span> Fast Loading Performance</li>
               </ul>
               <div class="testimonial-box">
-                <p class="testimonial-text">"Elham Studios delivered exactly what we needed. Our new website is clean, easy to navigate, and parents love the mobile interface!"</p>
+                <p class="testimonial-text">"A digital learning experience designed to make information and resources easier for families to access."</p>
                 <span class="testimonial-author">— JESSICA, Smartie Pants</span>
               </div>
             </div>
@@ -925,8 +925,8 @@
 
             <div class="form-grid-layout">
               <div>
-                <label for="websiteType">What do you need built?</label>
-                <select id="websiteType" name="website_type" required>
+                <label for="projectType">What do you need built?</label>
+                <select id="projectType" name="system_requirement" required>
                   <option value="" disabled selected>Select a system requirement</option>
                   <option value="Business Management System">Business Management System</option>
                   <option value="Custom Software Platform">Custom Software Platform</option>
@@ -976,9 +976,7 @@
 
     <script>
       function compareBuyerBudget() {
-        var websiteType = document.getElementById("websiteType").value;
-        var aiPackage = document.getElementById("aiPackage");
-        var aiPackageField = document.getElementById("aiPackageField");
+        var projectType = document.getElementById("websiteType").value;
         var budgetInput = document.getElementById("buyerBudget");
         var result = document.getElementById("budgetEstimate");
         var budget = Number(budgetInput.value);
