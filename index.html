@@ -69,7 +69,7 @@
         animation: ambientDrift 22s ease-in-out infinite alternate;
       }
       body::before { top: -18%; left: -16%; background: #16d9e8; }
-      body::after { right: -18%; bottom: -20%; background: #B7FF00; animation-delay: -9s; }
+      body::after { right: -18%; bottom: -20%; background: #16d9e8; animation-delay: -9s; }
       @keyframes ambientDrift {
         from { transform: translate3d(0,0,0) scale(.9); }
         to { transform: translate3d(9vw,7vh,0) scale(1.15); }
@@ -976,45 +976,20 @@
 
     <script>
       function compareBuyerBudget() {
-        var projectType = document.getElementById("websiteType").value;
+        var projectType = document.getElementById("projectType").value;
         var budgetInput = document.getElementById("buyerBudget");
         var result = document.getElementById("budgetEstimate");
-        var budget = Number(budgetInput.value);
-        var minimumPrice = {
-          "Basic Business Website": 2500,
-          "Professional Website": 4500,
-          "E-commerce Store": 8000,
-          "Custom AI System": 20000
-        };
-        aiPackageField.hidden = websiteType !== "Custom AI Development";
-        aiPackage.required = websiteType === "Custom AI Development";
-        var selectedPackage = websiteType === "Custom AI Development" ? aiPackage.value : "";
-        var price = websiteType === "Custom AI Development" ? minimumPrice[selectedPackage] : minimumPrice[websiteType];
-        var priceLabel = price === undefined ? "Custom quote" : "R" + price.toLocaleString("en-ZA");
-        document.getElementById("estimatedStartingPrice").value = priceLabel;
+        document.getElementById("estimatedStartingPrice").value = "Scoped proposal";
         result.className = "";
-        if (!websiteType || !budgetInput.value || (websiteType === "Custom AI Development" && !selectedPackage)) {
-          result.textContent = websiteType === "Custom AI Development"
-            ? "Choose an AI package and enter your budget to compare it with the setup price."
-            : "Choose a system requirement and share your budget range.";
+        if (!projectType || !budgetInput.value) {
+          result.textContent = "Choose a system requirement and share your budget range.";
           return;
         }
-        if (price === undefined) {
-          result.textContent = "System projects are scoped individually. We will review your requirements and budget.";
-          return;
-        }
-        if (budget >= price) {
-          result.className = "budget-ok";
-          result.textContent = "Your budget meets the starting price of R" + price.toLocaleString("en-ZA") + ". Final pricing depends on project scope.";
-        } else {
-          result.className = "budget-low";
-          result.textContent = "Your budget is R" + (price - budget).toLocaleString("en-ZA") + " below the starting price of R" + price.toLocaleString("en-ZA") + ". You can still submit your request to discuss the scope.";
-        }
+        result.textContent = "Thanks. Your budget will be considered during discovery. Final pricing depends on system scope, integrations and delivery requirements.";
       }
 
       document.addEventListener("DOMContentLoaded", function () {
-        document.getElementById("websiteType").addEventListener("change", compareBuyerBudget);
-        document.getElementById("aiPackage").addEventListener("change", compareBuyerBudget);
+        document.getElementById("projectType").addEventListener("change", compareBuyerBudget);
         document.getElementById("buyerBudget").addEventListener("input", compareBuyerBudget);
       });
 
